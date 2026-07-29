@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Assistant</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="hero-left">
+
+            <div class="badge">
+                🌿 Telugu + English farmer support
+            </div>
+
+            <h1>
+                Telugu-English Farmer
+                Assistance Chatbot
+            </h1>
+
+            <p>
+                A machine learning project that helps farmers get
+                simple answers about agriculture, crops, weather,
+                fertilizers, pest control and market prices.
+            </p>
+
+            <div class="buttons">
+
+                <a href="/chatbot" class="btn-primary">
+                    Try Chatbot
+                </a>
+
+                <a href="#features" class="btn-secondary">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-right">
+
+            <div class="chat-preview">
+
+                <div class="top-row">
+                    <span>🌤 Weather Advice</span>
+                    <span>🤖 ML Powered</span>
+                </div>
+
+                <div class="message-box">
+                    Ask: పత్తికి ఏ ఎరువు మంచిది?
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="cards" id="features">
+
+        <a href="/crop-guidance" class="card">
+
+            <div class="icon">🌱</div>
+
+            <h3>Crop Guidance</h3>
+
+            <p>
+                Get crop suggestions, seasons,
+                irrigation and fertilizer guidance.
+            </p>
+
+        </a>
+
+        <a href="/pest-control" class="card">
+
+            <div class="icon">🐛</div>
+
+            <h3>Pest Control</h3>
+
+            <p>
+                Learn common pests, symptoms
+                and prevention methods.
+            </p>
+
+        </a>
+
+        <a href="/market-prices" class="card">
+
+            <div class="icon">₹</div>
+
+            <h3>Market Prices</h3>
+
+            <p>
+                View latest crop market prices
+                and mandi information.
+            </p>
+
+        </a>
+        <a href="/crop-recommendation" class="card">
+
+            <div class="icon">🧠</div>
+
+            <h3>Crop Recommendation</h3>
+
+            <p>
+                Predict the most suitable crop using
+                machine learning based on soil and weather.
+            </p>
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

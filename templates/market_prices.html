@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Market Prices</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <h1>💰 Market Prices</h1>
+
+    <p>Select a crop to view market prices.</p>
+
+    <div class="crop-grid">
+
+        <button onclick="getPrice('Paddy')" class="crop-btn">
+            Paddy
+        </button>
+
+        <button onclick="getPrice('Maize')" class="crop-btn">
+            Maize
+        </button>
+
+        <button onclick="getPrice('Cotton')" class="crop-btn">
+            Cotton
+        </button>
+
+        
+
+    </div>
+
+    <div id="result" class="result-card">
+
+        <h2>Market Information</h2>
+
+        <p>Select a crop above.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+async function getPrice(crop){
+
+    const response =
+    await fetch(`/market/${crop}`);
+
+    const data =
+    await response.json();
+
+    let html = "";
+
+    data.forEach(item => {
+
+        html += `
+
+        <div style="margin-bottom:20px;">
+
+            <h3>${item.market_name}</h3>
+
+            <p>
+            <strong>Crop:</strong>
+            ${item.crop_name}
+            </p>
+
+            <p>
+            <strong>Price:</strong>
+            ₹ ${item.price}
+            </p>
+
+            <hr>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("result")
+    .innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>

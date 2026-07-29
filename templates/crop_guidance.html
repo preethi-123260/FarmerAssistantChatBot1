@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Guidance</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <h1>🌱 Crop Guidance</h1>
+
+    <p>Select a crop to view complete cultivation details.</p>
+
+    <div class="crop-grid">
+
+        <button onclick="getCrop('Paddy')" class="crop-btn">
+            Paddy
+        </button>
+
+        <button onclick="getCrop('Maize')" class="crop-btn">
+            Maize
+        </button>
+
+        <button onclick="getCrop('Cotton')" class="crop-btn">
+            Cotton
+        </button>
+
+        
+
+    </div>
+
+    <div id="result" class="result-card">
+
+        <h2>Crop Information</h2>
+
+        <p>Select a crop above.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+async function getCrop(crop){
+
+    const response =
+    await fetch(`/crop/${crop}`);
+
+    const data =
+    await response.json();
+
+    let html = "";
+
+    for(let key in data){
+
+        html += `
+        <p>
+        <strong>${key}</strong> :
+        ${data[key]}
+        </p>
+        `;
+    }
+
+    document.getElementById("result")
+    .innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>

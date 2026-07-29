@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pest Control</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="page-container">
+
+    <h1>🐛 Pest Control</h1>
+
+    <p>Select a crop to view pest information.</p>
+
+    <div class="crop-grid">
+
+        <button onclick="getPest('Paddy')" class="crop-btn">
+            Paddy
+        </button>
+
+        <button onclick="getPest('Maize')" class="crop-btn">
+            Maize
+        </button>
+
+        <button onclick="getPest('Cotton')" class="crop-btn">
+            Cotton
+        </button>
+
+        
+
+    </div>
+
+    <div id="result" class="result-card">
+
+        <h2>Pest Information</h2>
+
+        <p>Select a crop above.</p>
+
+    </div>
+
+</div>
+
+<script>
+
+async function getPest(crop){
+
+    const response =
+    await fetch(`/pest/${crop}`);
+
+    const data =
+    await response.json();
+
+    let html = "";
+
+    data.forEach(pest => {
+
+        html += `
+
+        <div style="margin-bottom:20px;">
+
+            <h3>${pest.pest_name}</h3>
+
+            <p>
+            <strong>Symptoms:</strong>
+            ${pest.symptoms}
+            </p>
+
+            <p>
+            <strong>Control Method:</strong>
+            ${pest.control_method}
+            </p>
+
+            <hr>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("result")
+    .innerHTML = html;
+
+}
+
+</script>
+
+</body>
+</html>
